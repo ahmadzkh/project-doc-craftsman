@@ -110,70 +110,70 @@ components:
 # Design System Guidelines - [Project Name]
 
 > **Standard:** Google DESIGN.md Specification (`google-labs-code` / `VoltAgent/awesome-design-md`).
-> **Tujuan:** Menjaga konsistensi visual di seluruh halaman agar AI tidak membuat layout, warna, dan sudut acak.
+> **Goal:** Maintain visual consistency across all screens so AI coding agents never invent arbitrary layouts, colors, or border radii.
 
 ---
 
 ## 1. Overview
-[Jelaskan karakter visual, kepribadian merek, dan suasana antarmuka.]
+[Describe visual personality, brand tone, and target interface atmosphere.]
 
-- **Aksen Utama:** Biru modern `{colors.primary}` untuk elemen interaktif dan fokus.
-- **Latar Belakang:** Kanvas bersih `{colors.canvas}` dengan permukaan lapis kedua `{colors.surface-1}` untuk kartu konten.
-- **Konsistensi Visual:** Menggunakan token referensi di seluruh komponen agar perubahan warna cukup dilakukan di satu tempat.
+- **Primary Accent:** Modern blue `{colors.primary}` for interactive elements and focus states.
+- **Background:** Clean canvas `{colors.canvas}` paired with `{colors.surface-1}` for content cards.
+- **Token Discipline:** Reference YAML tokens across components so theme changes occur in a single place.
 
 ---
 
 ## 2. Colors
-- **Primary (`{colors.primary}`):** Tombol CTA utama, link aktif, focus ring.
-- **Secondary (`{colors.secondary}`):** Teks judul sekunder atau tombol sekunder.
+- **Primary (`{colors.primary}`):** Primary CTAs, active navigation, and focus rings.
+- **Secondary (`{colors.secondary}`):** Secondary headings and secondary action controls.
 - **Surface Ladder:** `canvas`, `surface-1`, `surface-2`.
-- **Hairline (`{colors.hairline}`):** Border pembatas halus 1px antar kontainer.
+- **Hairline (`{colors.hairline}`):** Subtle 1px structural dividers between containers.
 
 ---
 
 ## 3. Typography
-- **Font Display & Headline:** `{typography.font-family-display}` bobot 600-700.
-- **Font Body & UI:** `{typography.font-family-body}` bobot 400.
+- **Display & Headings:** `{typography.font-family-display}` weight 600-700.
+- **Body & UI:** `{typography.font-family-body}` weight 400.
 
 ---
 
 ## 4. Layout & Grid
-- **Grid System:** 12 kolom responsif pada desktop dengan gap `{spacing.lg}` (24px).
-- **Padding Kontainer:** `{spacing.lg}` (24px) desktop/tablet, `{spacing.md}` (16px) mobile.
+- **Grid System:** 12-column responsive desktop grid with `{spacing.lg}` (24px) gutter.
+- **Container Padding:** `{spacing.lg}` (24px) on desktop/tablet, `{spacing.md}` (16px) on mobile.
 - **Breakpoints:** Mobile `< 640px`, Tablet `640px - 1024px`, Desktop `> 1024px`.
 
 ---
 
 ## 5. Elevation & Depth
-- **Elevasi Permukaan:** Utamakan border halus 1px `{colors.hairline}` atau variasi permukaan (`surface-1`).
-- **Shadow Halus:** Hanya untuk elemen mengambang sementara (dropdown, modal, popover).
+- **Surface Elevation:** Prefer 1px hairline borders `{colors.hairline}` or subtle surface stepping (`surface-1`).
+- **Soft Shadows:** Reserve shadows strictly for transient overlays (dropdowns, modals, popovers).
 
 ---
 
 ## 6. Shapes & Geometry
-| Token | Nilai | Penggunaan Khusus |
+| Token | Value | Usage |
 | :--- | :--- | :--- |
-| `{rounded.xs}` | 4px | Tag kecil, status chip, tooltip |
-| `{rounded.md}` | 8px | Tombol, input teks, form fields |
-| `{rounded.lg}` | 12px | Kartu konten, kontainer modular, dialog |
-| `{rounded.pill}` | 9999px | Badge status, pill toggle filter |
-| `{rounded.full}` | 9999px | Foto profil avatar lingkaran |
+| `{rounded.xs}` | 4px | Small tags, status chips, tooltips |
+| `{rounded.md}` | 8px | Buttons, text inputs, form controls |
+| `{rounded.lg}` | 12px | Content cards, modular containers, dialogs |
+| `{rounded.pill}` | 9999px | Status badges, filter pills |
+| `{rounded.full}` | 9999px | Circular user avatars |
 
 ---
 
 ## 7. Components
-- **`button-primary`**: Tombol aksi utama (maksimal 1 per viewport/halaman).
-- **`button-secondary`**: Tombol tindakan pendukung.
-- **`card`**: Permukaan dasar pengelompokan informasi dengan `{colors.surface-1}`, sudut `{rounded.lg}`, dan border 1px `{colors.hairline}`.
-- **`text-input`**: Latar belakang `{colors.canvas}` dengan focus ring 2px `{colors.primary-focus}`.
+- **`button-primary`**: Primary action button (at most 1 per viewport/section).
+- **`button-secondary`**: Supporting action button.
+- **`card`**: Base grouping container using `{colors.surface-1}`, `{rounded.lg}`, and 1px `{colors.hairline}` border.
+- **`text-input`**: `{colors.canvas}` background with 2px `{colors.primary-focus}` focus ring.
 
 ---
 
 ## 8. Do's and Don'ts
 ### DO
-- Gunakan token referensi `{colors.primary}` dan `{rounded.md}`.
-- Pertahankan rasio kontras minimal 4.5:1 (WCAG AA) dan tap target minimal 44x44px.
+- Reference design tokens (`{colors.primary}`, `{rounded.md}`) consistently.
+- Maintain at least 4.5:1 contrast ratio (WCAG AA) and 44x44px touch targets.
 
 ### DON'T
-- Jangan menambahkan warna baru di luar palet token tanpa memperbarui YAML di atas.
-- Jangan menggunakan styling inline sembarangan atau drop shadow hitam pekat.
+- Do not introduce ad-hoc colors outside the YAML palette without updating the token header above.
+- Do not rely on arbitrary inline styles or heavy black drop shadows.

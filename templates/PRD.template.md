@@ -9,44 +9,44 @@ code_paths:
 
 # PRD - [Product Name]
 
-Dokumen ini berada pada `docs/10-product/prd.md` dan mendefinisikan **WHAT** dan **WHY** dari sistem berdasarkan implementasi aktual atau target rilis terukur.
+Located at `docs/10-product/prd.md`, this document defines **WHAT** the system does and **WHY**, grounded in actual implementation or measurable release targets.
 
 ## 1. Problem Statement & Core Objectives
 
-- **Background:** [Konteks masalah dan siapa yang terdampak.]
-- **Core Problem:** [Masalah inti tanpa melompat ke detail implementasi.]
+- **Background:** [Context of the problem and affected stakeholders.]
+- **Core Problem:** [Root problem statement without premature implementation details.]
 - **Success Metrics:**
 
 | ID | Objective | Success Metric | Target |
 | :--- | :--- | :--- | :--- |
-| **G1** | [Sasaran utama] | [Metrik kuantitatif] | [Target waktu] |
+| **G1** | [Primary goal] | [Quantitative metric] | [Target threshold] |
 
 ## 2. Target Users / Personas
 
-| Persona | Profil & Peran | Kebutuhan Utama | Batas Otorisasi |
+| Persona | Profile & Role | Core Needs | Authorization Scope |
 | :--- | :--- | :--- | :--- |
-| **[Role 1]** | [Deskripsi peran] | [Kebutuhan inti] | [Hak akses] |
+| **[Role 1]** | [Role description] | [Primary workflow needs] | [Access boundaries] |
 
 ## 3. Functional Requirements (FR)
 
-> Prioritas: **P1** (Launch blocker), **P2** (Fast follow), **P3** (Nice-to-have).
+> Priority: **P1** (Launch blocker), **P2** (Fast follow), **P3** (Nice-to-have).
 
-| ID | Modul | Deskripsi Kebutuhan Fungsional | Prioritas |
+| ID | Module | Functional Behavior | Priority |
 | :--- | :--- | :--- | :---: |
-| **FR-01** | [Core] | [Spesifikasi perilaku teruji] | P1 |
-| **FR-02** | [Auth] | [Spesifikasi autentikasi & otorisasi] | P1 |
+| **FR-01** | [Core] | [Testable requirement behavior] | P1 |
+| **FR-02** | [Auth] | [Authentication & authorization requirement] | P1 |
 
 ## 4. Non-Functional Requirements (NFR)
 
-| ID | Dimensi | Spesifikasi & Kriteria Pengujian | Prioritas |
+| ID | Dimension | Specification & Verification Criteria | Priority |
 | :--- | :--- | :--- | :---: |
-| **NFR-01** | Performa | API response p95 < 300ms | P1 |
-| **NFR-02** | Keamanan | Zero secret leak, validasi server-side, RBAC/PBAC ketat | P1 |
+| **NFR-01** | Performance | API response p95 < 300ms | P1 |
+| **NFR-02** | Security | Zero secret leaks, server-side validation, strict RBAC | P1 |
 
 ## 5. Scope Boundaries
 
 ### In-Scope
-- [Fitur inti v1.0]
+- [Core v1.0 capabilities]
 
 ### Out-of-Scope
-- [Fitur yang dipisahkan atau ditunda]
+- [Explicitly deferred or excluded features]

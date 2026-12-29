@@ -44,7 +44,7 @@ Before writing or editing code for any task:
 |---|---|---|
 | `[frontend-dir]/` | [UI layer] | [Communicate exclusively via API client] |
 | `[backend-dir]/` | [API & domain services] | [Keep controllers thin; business logic in services] |
-| `docs/` | [Blueprint v2.0 SSoT documentation] | [No personal/daily logs or `.obsidian/` tracked in Git] |
+| `docs/` | [Blueprint v2.0 SSoT documentation] | [No scratch notes, local IDE state, or binary archives in Git] |
 
 ---
 

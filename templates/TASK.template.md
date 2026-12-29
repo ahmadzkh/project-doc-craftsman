@@ -1,34 +1,34 @@
 # Task Index - [Project Name]
 
-> **Registri Kanonik Tunggal:** File `TASK.md` di root repositori adalah satu-satunya registri status tiket aktif. Rincian atomik per tiket (opsional) disimpan pada `docs/70-work/tasks/task-xx-nama-tiket.md`.
+> **Canonical Registry:** `TASK.md` in the repository root is the single source of truth for active task state. Detailed per-ticket specs (optional) live in `docs/70-work/tasks/task-xx-slug.md`.
 >
-> **Notasi Status:** `[ ]` Belum dimulai, `[~]` Sedang dikerjakan, `[x]` Selesai & terverifikasi, `[!]` Terblokir.
+> **Status Notation:** `[ ]` Pending, `[~]` In Progress, `[x]` Done & Verified, `[!]` Blocked.
 >
-> **Mandatory Git Workflow:** Selesaikan verifikasi (lint, type-check, test) -> ubah status ke `[x]` -> lakukan atomic commit per task (`feat(scope): pesan (T-01)`).
+> **Git Workflow:** Complete verification (lint, type-check, tests) -> mark `[x]` -> create one atomic conventional commit per finished task (`feat(scope): message (T-01)`).
 
 ---
 
-## Sprint / Milestone 1: Fondasi & Setup Awal
+## Milestone 1: Foundation & Initial Setup
 
-- [ ] **T-01: Inisialisasi Repository & Konfigurasi Dasar**
-  - Pasang `AGENTS.md` (Single SSoT), `CLAUDE.md` (`@AGENTS.md`), `.gitignore`, dan linter.
-- [ ] **T-02: Setup Arsitektur, Skema Data & Blueprint v2.0**
-  - Lengkapi `docs/00-index.md`, `docs/10-product/prd.md`, dan `docs/20-architecture/03-data-model.md`.
-  - Validasi struktur docs dengan `scripts/check-docs.mjs`.
-
----
-
-## Sprint / Milestone 2: Implementasi Fitur Inti (P1)
-
-- [ ] **T-03: Implementasi Backend Service & API**
-  - Bangun service domain, validasi input, dan test otomatis.
-- [ ] **T-04: Implementasi Antarmuka Pengguna (Jika Web/Mobile)**
-  - Bangun UI sesuai `DESIGN.md` dan `docs/40-interfaces/frontend/`.
+- [ ] **T-01: Repository Initialization & Core Config**
+  - Set up `AGENTS.md` (Single SSoT), `CLAUDE.md` (`@AGENTS.md`), `.gitignore`, and linters.
+- [ ] **T-02: Architecture, Data Model & Blueprint v2.0 Setup**
+  - Populate `docs/00-index.md`, `docs/10-product/prd.md`, and `docs/20-architecture/03-data-model.md`.
+  - Validate documentation structure with `scripts/check-docs.mjs`.
 
 ---
 
-## Sprint / Milestone 3: Verifikasi & Rilis
+## Milestone 2: Core Feature Implementation (P1)
+
+- [ ] **T-03: Backend Services & API**
+  - Implement domain services, input validation, and automated tests.
+- [ ] **T-04: User Interface (If Applicable)**
+  - Build UI components aligned with `DESIGN.md` and `docs/40-interfaces/frontend/`.
+
+---
+
+## Milestone 3: Verification & Release
 
 - [ ] **T-05: Quality Gate & Hardening**
-  - Jalankan full suite test, audit keamanan, dan verifikasi runtime end-to-end.
-  - Perbarui dokumen kanonik di `docs/` dan catat ADR baru di `docs/20-architecture/adr/`.
+  - Run full test suites, security checks, and end-to-end runtime verification.
+  - Synchronize canonical docs in `docs/` and record new ADRs under `docs/20-architecture/adr/`.

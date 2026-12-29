@@ -1,48 +1,48 @@
 # Universal Modular Project Docs Blueprint v2.0 (`docs/`)
 
-Standar struktur dokumentasi proyek yang terukur, portabel lintas IDE/agen AI, dan tervalidasi otomatis oleh `scripts/check-docs.mjs`.
+Standardized repository documentation hierarchy that stays portable across IDEs and AI coding agents, automatically validated by `scripts/check-docs.mjs`.
 
-## 1. Struktur Inti (Core + Optional Profiles)
+## 1. Core Layout & Optional Domain Profiles
 
 ```text
 [project-root]/
-├── AGENTS.md                         # Single SSoT instruksi agen AI
+├── AGENTS.md                         # Single SSoT for agent engineering instructions
 ├── CLAUDE.md                         # Thin pointer (@AGENTS.md)
-├── DESIGN.md                         # (Opsional Web/Mobile) Google 2-Layer Design System
-├── README.md                         # Gambaran umum proyek & quick start
-├── TASK.md                           # Satu-satunya registri status tiket aktif
+├── DESIGN.md                         # (Optional UI profile) 2-Layer YAML + Markdown tokens
+├── README.md                         # Project overview & quick start
+├── TASK.md                           # Canonical root task status registry
 └── docs/                             # 100% lowercase-kebab-case + relative links
-    ├── 00-index.md                   # Hub navigasi utama dokumentasi
-    ├── 10-product/                   # Product specs & domain terms
+    ├── 00-index.md                   # Primary documentation navigation hub
+    ├── 10-product/                   # Product specs & domain glossary
     │   ├── prd.md                    # Product Requirements Document
-    │   └── glossary.md               # Kamus istilah resmi proyek
-    ├── 20-architecture/              # Arsitektur teknis, stack, & keputusan
-    │   ├── 01-tech-stack.md          # Stack aktual & runtime topology
-    │   ├── 02-system-overview.md     # Diagram sistem & batas komponen
-    │   ├── 03-data-model.md          # Skema DB, ERD, & invariant data
+    │   └── glossary.md               # Canonical domain terminology
+    ├── 20-architecture/              # Tech stack, topology, & decisions
+    │   ├── 01-tech-stack.md          # Stack & runtime topology
+    │   ├── 02-system-overview.md     # System diagrams & component boundaries
+    │   ├── 03-data-model.md          # DB schema, ERD, & data invariants
     │   └── adr/                      # Architecture Decision Records (0001-*.md)
-    │       └── readme.md             # Indeks ADR
-    ├── 30-domain/                    # Aturan bisnis, state machine, & formula
-    ├── 40-interfaces/                # Kontrak antarmuka (pilih profil relevan)
+    │       └── readme.md             # ADR index
+    ├── 30-domain/                    # Business rules, state machines, & formulas
+    ├── 40-interfaces/                # Interface contracts (enable matching profiles)
     │   ├── api/                      # (Backend/Fullstack) api-overview.md & OpenAPI
-    │   ├── frontend/                 # (Web/ERP) component-map.md, information-arch.md, ui-standards.md
-    │   ├── cli/                      # (Opsional CLI/SDK) cli-reference.md
-    │   └── mobile/                   # (Opsional Mobile) mobile-targets.md
-    ├── 50-security-quality/          # Auth, otorisasi, keamanan, pengujian, & audit/
+    │   ├── frontend/                 # (Web/UI) component-map.md, information-arch.md, ui-standards.md
+    │   ├── cli/                      # (Optional CLI/SDK) cli-reference.md
+    │   └── mobile/                   # (Optional Mobile) mobile-targets.md
+    ├── 50-security-quality/          # Authn/authz, security posture, test plans, & audit/
     ├── 60-operations/                # env-reference.md, deployment-runbook.md, handover.md
-    ├── 70-work/tasks/                # Spesifikasi atomik tiket (task-01-*.md)
-    ├── 90-meta/                      # doc-inventory.md & metadata tata kelola
-    └── 99-archive/                   # Dokumen usang dibekukan (status: archived)
+    ├── 70-work/tasks/                # Historical atomic ticket specs (task-01-*.md)
+    ├── 90-meta/                      # doc-inventory.md & governance metadata
+    └── 99-archive/                   # Frozen deprecated docs (status: archived)
 ```
 
-## 2. Aturan Mutlak Blueprint v2.0
+## 2. Strict Blueprint v2.0 Rules
 
-1. **Penamaan `lowercase-kebab-case`:** Seluruh folder dan berkas tertrack di dalam `docs/` tidak boleh mengandung spasi, huruf kapital, atau underscore.
-2. **100% Relative Markdown Links:** Gunakan `[Label](./path/to/file.md)`. Dilarang menggunakan `[[wikilink]]` pada dokumen repo.
-3. **YAML Frontmatter Wajib (`10-product/` sampai `60-operations/`):**
+1. **`lowercase-kebab-case` Naming:** All tracked folders and filenames inside `docs/` must avoid spaces, uppercase letters, and underscores.
+2. **100% Relative Markdown Links:** Always use `[Label](./path/to/file.md)`. Never use `[[wikilink]]` syntax in repository docs.
+3. **Required YAML Frontmatter (`10-product/` through `60-operations/`):**
    ```yaml
    ---
-   title: "Judul Dokumen"
+   title: "Document Title"
    status: active
    owner: engineering
    last_verified: YYYY-MM-DD
@@ -50,9 +50,9 @@ Standar struktur dokumentasi proyek yang terukur, portabel lintas IDE/agen AI, d
      - "src/..."
    ---
    ```
-   Setiap path di `code_paths` harus eksis di repositori.
-4. **Kebersihan Arsip & Isolasi Pribadi:**
-   - Dokumen aktif di luar `90-meta/doc-inventory.md` dilarang menautkan ke `99-archive/`.
-   - Setiap berkas `.md` di `99-archive/` wajib memiliki `status: archived`, `replaced_by`, dan banner `> [!CAUTION] ARCHIVED - DO NOT CITE AS SSOT`.
-   - Dilarang men-track `.obsidian/`, log harian pribadi, atau biner duplikat `.zip`/`.docx` di Git.
-5. **Nol Em-Dash:** Hindari tanda pisah em-dash pada prosa baru; gunakan titik atau koma.
+   Every path listed under `code_paths` must exist on disk.
+4. **Archive & Repository Hygiene:**
+   - Active docs outside `90-meta/doc-inventory.md` must not link into `99-archive/`.
+   - Every Markdown file under `99-archive/` must declare `status: archived`, `replaced_by`, and an `ARCHIVED` warning banner.
+   - Do not commit scratch logs, local editor state, or binary archives (such as `.zip` or `.docx`) to Git.
+5. **Prose Clarity:** Keep prose direct and scannable; avoid em-dashes and redundant filler.

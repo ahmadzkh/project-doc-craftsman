@@ -37,9 +37,7 @@ function isIgnoredDocsPath(relPosix) {
     relPosix.startsWith("docs/assets/pages/") ||
     relPosix.startsWith("docs/assets/references/") ||
     relPosix.startsWith("docs/50-security-quality/audit/baseline/screenshots/") ||
-    relPosix.startsWith("docs/50-security-quality/audit/baseline/raw/") ||
-    relPosix.startsWith("docs/.obsidian/") ||
-    relPosix === "docs/.obsidian"
+    relPosix.startsWith("docs/50-security-quality/audit/baseline/raw/")
   );
 }
 
@@ -121,7 +119,7 @@ function extractRelativeLinks(strippedMd) {
     if (raw.startsWith("<") && raw.endsWith(">")) raw = raw.slice(1, -1).trim();
     const spaceIdx = raw.search(/\s+["']/);
     if (spaceIdx > 0) raw = raw.slice(0, spaceIdx).trim();
-    if (/^(https?:|mailto:|obsidian:|file:|data:|#)/i.test(raw)) continue;
+    if (/^(https?:|mailto:|file:|data:|#)/i.test(raw)) continue;
     links.push(raw);
   }
   return links;
@@ -140,14 +138,11 @@ try {
 for (const rel of gitTrackedFiles) {
   const norm = toPosix(rel);
   if (
-    /(^|\/)\.obsidian(\/|$)/i.test(norm) ||
-    /(^|\/)Daily-Logs(\/|$)/i.test(norm) ||
-    /(^|\/)Meetings(\/|$)/i.test(norm) ||
-    /(^|\/)internship(\/|$)/i.test(norm) ||
-    /LOGBOOK_MONEV/i.test(norm) ||
+    /(^|\/)\.DS_Store$/i.test(norm) ||
+    /(^|\/)Thumbs\.db$/i.test(norm) ||
     /\.(zip|docx)$/i.test(norm)
   ) {
-    errors.push(`[GIT-HYGIENE] Forbidden file or personal/internship path tracked in Git: ${norm}`);
+    errors.push(`[GIT-HYGIENE] Non-source archive or local workspace artifact tracked in Git: ${norm}`);
   }
 
   if (norm.startsWith("docs/") && !isIgnoredDocsPath(norm)) {
